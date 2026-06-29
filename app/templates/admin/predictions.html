@@ -1,0 +1,45 @@
+{% extends "base.html" %} {% block title %}Predictions{% endblock %} {% block
+content %}
+
+<div class="container mt-5">
+  <h2>Predictions</h2>
+
+  <table class="table table-bordered">
+    <tr>
+      <th>ID</th>
+
+      <th>Email</th>
+
+      <th>Prediction</th>
+
+      <th>Confidence</th>
+
+      <th>Action</th>
+    </tr>
+
+    {% for row in predictions %}
+
+    <tr>
+      <td>{{ row.id }}</td>
+
+      <td>{{ row.user_email }}</td>
+
+      <td>{{ row.prediction }}</td>
+
+      <td>{{ row.confidence }}%</td>
+
+      <td>
+        <a
+          href="/admin/delete-prediction/{{row.id}}"
+          class="btn btn-danger btn-sm"
+        >
+          Delete
+        </a>
+      </td>
+    </tr>
+
+    {% endfor %}
+  </table>
+</div>
+
+{% endblock %}

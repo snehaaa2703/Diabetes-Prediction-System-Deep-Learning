@@ -1,0 +1,95 @@
+{% extends "base.html" %} {% block title %}Prediction History{% endblock %} {%
+block content %}
+
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2>Prediction History</h2>
+      <p class="text-muted">Welcome {{ user_name }}</p>
+    </div>
+
+    <div>
+      <a href="/dashboard" class="btn btn-secondary"> Dashboard </a>
+
+      <a href="/prediction" class="btn btn-primary"> + New Prediction </a>
+    </div>
+  </div>
+
+  {% if predictions %}
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover shadow">
+      <thead class="table-primary">
+        <tr>
+          <th>#</th>
+
+          <th>Date & Time</th>
+
+          <th>Pregnancies</th>
+
+          <th>Glucose</th>
+
+          <th>Blood Pressure</th>
+
+          <th>BMI</th>
+
+          <th>Age</th>
+
+          <th>Prediction</th>
+
+          <th>Confidence</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for row in predictions %}
+
+        <tr>
+          <td>{{ loop.index }}</td>
+
+          <td>{{ row.created_at.strftime('%d-%m-%Y %I:%M %p') }}</td>
+
+          <td>{{ row.pregnancies }}</td>
+
+          <td>{{ row.glucose }}</td>
+
+          <td>{{ row.blood_pressure }}</td>
+
+          <td>{{ row.bmi }}</td>
+
+          <td>{{ row.age }}</td>
+
+          <td>
+            {% if row.prediction == "High Risk" %}
+
+            <span class="badge bg-danger"> High Risk </span>
+
+            {% else %}
+
+            <span class="badge bg-success"> Low Risk </span>
+
+            {% endif %}
+          </td>
+
+          <td>{{ row.confidence }}%</td>
+        </tr>
+
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% else %}
+
+  <div class="alert alert-info text-center">
+    <h4>No Prediction History Found</h4>
+
+    <p>Start by making your first prediction.</p>
+
+    <a href="/prediction" class="btn btn-primary"> Predict Now </a>
+  </div>
+
+  {% endif %}
+</div>
+
+{% endblock %}

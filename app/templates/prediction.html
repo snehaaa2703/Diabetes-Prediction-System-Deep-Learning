@@ -1,0 +1,155 @@
+{% extends "base.html" %} {% block title %}Diabetes Prediction{% endblock %} {%
+block content %}
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">Diabetes Prediction Form</h3>
+        </div>
+
+        <div class="card-body">
+          <form method="POST">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label>Pregnancies</label>
+
+                <input
+                  type="number"
+                  name="pregnancies"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Glucose</label>
+
+                <input
+                  type="number"
+                  name="glucose"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Blood Pressure</label>
+
+                <input
+                  type="number"
+                  name="blood_pressure"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Skin Thickness</label>
+
+                <input
+                  type="number"
+                  name="skin_thickness"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Insulin</label>
+
+                <input
+                  type="number"
+                  name="insulin"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>BMI</label>
+
+                <input
+                  type="number"
+                  step="0.1"
+                  name="bmi"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Diabetes Pedigree Function</label>
+
+                <input
+                  type="number"
+                  step="0.001"
+                  name="dpf"
+                  class="form-control"
+                  required
+                />
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Age</label>
+
+                <input type="number" name="age" class="form-control" required />
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-lg w-100">
+              Predict Diabetes
+            </button>
+          </form>
+
+          {% if prediction %}
+
+          <hr class="mt-5" />
+
+          <div
+            class="alert {% if prediction == 'High Risk' %} alert-danger {% else %} alert-success {% endif %}"
+          >
+            <h3 class="text-center">Prediction Result</h3>
+
+            <hr />
+
+            <h4>{{ prediction }}</h4>
+
+            <h5>Confidence : {{ confidence }}%</h5>
+
+            {% if prediction == "High Risk" %}
+
+            <ul>
+              <li>Consult a healthcare professional.</li>
+
+              <li>Monitor blood glucose regularly.</li>
+
+              <li>Reduce sugar intake.</li>
+
+              <li>Exercise at least 30 minutes daily.</li>
+            </ul>
+
+            {% else %}
+
+            <ul>
+              <li>Maintain a healthy lifestyle.</li>
+
+              <li>Continue regular exercise.</li>
+
+              <li>Eat a balanced diet.</li>
+
+              <li>Get regular health checkups.</li>
+            </ul>
+
+            {% endif %}
+          </div>
+
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

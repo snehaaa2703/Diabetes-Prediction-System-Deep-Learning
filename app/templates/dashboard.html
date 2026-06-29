@@ -1,0 +1,205 @@
+{% extends "base.html" %} {% block title %}Dashboard{% endblock %} {% block
+content %}
+
+<div class="container mt-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2>Welcome {{ user_name }} 👋</h2>
+      <p class="text-muted">AI Powered Diabetes Prediction Dashboard</p>
+    </div>
+
+    <div>
+      <a href="/profile" class="btn btn-warning"> Profile </a>
+
+      <a href="/history" class="btn btn-success"> History </a>
+
+      <a href="/prediction" class="btn btn-primary"> + New Prediction </a>
+    </div>
+  </div>
+
+  <!-- Statistics -->
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card shadow text-center">
+        <div class="card-body">
+          <h5>Total Predictions</h5>
+
+          <h2>{{ total }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow text-center">
+        <div class="card-body">
+          <h5>High Risk</h5>
+
+          <h2 class="text-danger">{{ high }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow text-center">
+        <div class="card-body">
+          <h5>Low Risk</h5>
+
+          <h2 class="text-success">{{ low }}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prediction Analytics -->
+
+  <div class="card shadow mt-4">
+    <div class="card-body">
+      <h4>Prediction Analytics</h4>
+
+      <hr />
+
+      <div style="width: 350px; height: 350px; margin: auto">
+        <canvas id="predictionChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Predictions -->
+
+  <div class="card shadow mt-4">
+    <div class="card-body">
+      <h4>Recent Predictions</h4>
+
+      <hr />
+
+      {% if recent_predictions %}
+
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-primary">
+            <tr>
+              <th>Glucose</th>
+              <th>BMI</th>
+              <th>Age</th>
+              <th>Prediction</th>
+              <th>Confidence</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for row in recent_predictions %}
+
+            <tr>
+              <td>{{ row.glucose }}</td>
+
+              <td>{{ row.bmi }}</td>
+
+              <td>{{ row.age }}</td>
+
+              <td>
+                {% if row.prediction == "High Risk" %}
+
+                <span class="badge bg-danger"> High Risk </span>
+
+                {% else %}
+
+                <span class="badge bg-success"> Low Risk </span>
+
+                {% endif %}
+              </td>
+
+              <td>{{ row.confidence }}%</td>
+            </tr>
+
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% else %}
+
+      <p class="text-muted">No predictions available.</p>
+
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Health Tip -->
+
+  <div class="card shadow mt-4">
+    <div class="card-body">
+      <h4>Health Tip 💡</h4>
+
+      <hr />
+
+      <p>
+        Maintain a healthy diet, exercise regularly, avoid sugary foods, and get
+        your blood sugar checked regularly.
+      </p>
+    </div>
+  </div>
+</div>
+
+{% endblock %} {% block scripts %}
+
+<script>
+
+  const ctx = document.getElementById("predictionChart");
+
+  new Chart(ctx, {
+
+      type: "pie",
+
+      data: {
+
+          labels: [
+
+              "High Risk",
+
+              "Low Risk"
+
+          ],
+
+          datasets: [{
+
+              data: [
+
+                  {{ high }},
+
+                  {{ low }}
+
+              ],
+
+              backgroundColor: [
+
+                  "#dc3545",
+
+                  "#198754"
+
+              ]
+
+          }]
+
+      },
+
+      options: {
+
+          responsive: true,
+
+          plugins: {
+
+              legend: {
+
+                  position: "bottom"
+
+              }
+
+          }
+
+      }
+
+  });
+</script>
+
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %} {% block title %}Profile{% endblock %} {% block
+content %}
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h3>My Profile</h3>
+        </div>
+
+        <div class="card-body">
+          {% with messages=get_flashed_messages(with_categories=true) %} {% if
+          messages %} {% for category,message in messages %}
+
+          <div class="alert alert-{{category}}">{{message}}</div>
+
+          {% endfor %} {% endif %} {% endwith %}
+
+          <form method="POST">
+            <div class="mb-3">
+              <label>Full Name</label>
+
+              <input
+                type="text"
+                class="form-control"
+                name="full_name"
+                value="{{ user.full_name }}"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label>Email</label>
+
+              <input
+                type="email"
+                class="form-control"
+                value="{{ user.email }}"
+                readonly
+              />
+            </div>
+
+            <button class="btn btn-success w-100">Update Profile</button>
+
+            <hr />
+
+            <a href="/change-password" class="btn btn-warning w-100">
+              Change Password
+            </a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
